@@ -79,6 +79,48 @@ namespace BreakstepStudios.Scripts.Runtime.PlayFab
             });
             return taskCompletionSource.Task;
         }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.ListVirtualCurrencyTypes"/>
+        public static Task<PlayFabCommonResponse<ListVirtualCurrencyTypesResult>> ListVirtualCurrencyTypesAsync(ListVirtualCurrencyTypesRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<ListVirtualCurrencyTypesResult>>();
+            PlayFabAdminAPI.ListVirtualCurrencyTypes(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<ListVirtualCurrencyTypesResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<ListVirtualCurrencyTypesResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.AddVirtualCurrencyTypes"/>
+        public static Task<PlayFabCommonResponse<BlankResult>> AddVirtualCurrencyTypesAsync(AddVirtualCurrencyTypesRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<BlankResult>>();
+            PlayFabAdminAPI.AddVirtualCurrencyTypes(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<BlankResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<BlankResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.RemoveVirtualCurrencyTypes"/>
+        public static Task<PlayFabCommonResponse<BlankResult>> RemoveVirtualCurrencyTypesAsync(RemoveVirtualCurrencyTypesRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<BlankResult>>();
+            PlayFabAdminAPI.RemoveVirtualCurrencyTypes(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<BlankResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<BlankResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
 #endif
     }
 }
