@@ -1,7 +1,9 @@
-﻿using System.Threading.Tasks;
+using System.Threading.Tasks;
 using PlayFab;
-using PlayFab.AdminModels;
 using ThomasBrown.PlayFab;
+#if ENABLE_PLAYFABADMIN_API
+using PlayFab.AdminModels;
+#endif
 
 namespace BreakstepStudios.Scripts.Runtime.PlayFab
 {
@@ -116,6 +118,62 @@ namespace BreakstepStudios.Scripts.Runtime.PlayFab
             }, (error) =>
             {
                 taskCompletionSource.SetResult(new PlayFabCommonResponse<BlankResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.GetTasks"/>
+        public static Task<PlayFabCommonResponse<GetTasksResult>> GetTasksAsync(GetTasksRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<GetTasksResult>>();
+            PlayFabAdminAPI.GetTasks(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<GetTasksResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<GetTasksResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.CreateCloudScriptTask"/>
+        public static Task<PlayFabCommonResponse<CreateTaskResult>> CreateCloudScriptTaskAsync(CreateCloudScriptTaskRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<CreateTaskResult>>();
+            PlayFabAdminAPI.CreateCloudScriptTask(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<CreateTaskResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<CreateTaskResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.UpdateTask"/>
+        public static Task<PlayFabCommonResponse<EmptyResponse>> UpdateTaskAsync(UpdateTaskRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<EmptyResponse>>();
+            PlayFabAdminAPI.UpdateTask(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<EmptyResponse>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<EmptyResponse>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.DeleteTask"/>
+        public static Task<PlayFabCommonResponse<EmptyResponse>> DeleteTaskAsync(DeleteTaskRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<EmptyResponse>>();
+            PlayFabAdminAPI.DeleteTask(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<EmptyResponse>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<EmptyResponse>(null, error));
             });
             return taskCompletionSource.Task;
         }
