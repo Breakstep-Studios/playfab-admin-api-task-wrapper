@@ -80,6 +80,34 @@ namespace BreakstepStudios.Scripts.Runtime.PlayFab
             return taskCompletionSource.Task;
         }
 
+        /// <inheritdoc cref="PlayFabAdminAPI.GetStoreItems"/>
+        public static Task<PlayFabCommonResponse<GetStoreItemsResult>> GetStoreItemsAsync(GetStoreItemsRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<GetStoreItemsResult>>();
+            PlayFabAdminAPI.GetStoreItems(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<GetStoreItemsResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<GetStoreItemsResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
+        /// <inheritdoc cref="PlayFabAdminAPI.SetStoreItems"/>
+        public static Task<PlayFabCommonResponse<UpdateStoreItemsResult>> SetStoreItemsAsync(UpdateStoreItemsRequest request)
+        {
+            var taskCompletionSource = new TaskCompletionSource<PlayFabCommonResponse<UpdateStoreItemsResult>>();
+            PlayFabAdminAPI.SetStoreItems(request, (result) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<UpdateStoreItemsResult>(result, null));
+            }, (error) =>
+            {
+                taskCompletionSource.SetResult(new PlayFabCommonResponse<UpdateStoreItemsResult>(null, error));
+            });
+            return taskCompletionSource.Task;
+        }
+
         /// <inheritdoc cref="PlayFabAdminAPI.ListVirtualCurrencyTypes"/>
         public static Task<PlayFabCommonResponse<ListVirtualCurrencyTypesResult>> ListVirtualCurrencyTypesAsync(ListVirtualCurrencyTypesRequest request)
         {
